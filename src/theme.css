@@ -1,0 +1,155 @@
+:root {
+  --bg: #f8fafc;
+  --text: #1a1a1a;
+  --text-muted: #6b7280;
+  --card-bg: #fff;
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --border: #e5e7eb;
+  --input-bg: #fff;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --star-full: #f59e0b;
+  --star-empty: #e5e7eb;
+}
+
+.dark {
+  --bg: #0f172a;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --card-bg: #1e293b;
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --border: #334155;
+  --input-bg: #1e293b;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: #1e3a5f;
+  --star-full: #f59e0b;
+  --star-empty: #475569;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* App */
+.dark .app-container { color: var(--text); }
+.dark .app-logo { color: var(--text); }
+.dark .app-logo:hover { color: var(--accent); }
+
+/* Cart trigger (Button outline) */
+.dark .cart-trigger__icon,
+.dark .cart-trigger__label { color: var(--accent); }
+.dark .cart-trigger { background: var(--accent-soft); border-color: var(--border); color: var(--accent); }
+.dark .cart-trigger:hover { background: #1e3a8a; color: #93c5fd; }
+
+/* Product card - maior especificidade que o scoped do Card.vue */
+html.dark .product-grid .product-card {
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+}
+html.dark .product-grid .product-card:hover { box-shadow: var(--card-shadow-hover); }
+html.dark .product-grid .product-card .product-card__image-wrapper { background: #334155; }
+html.dark .product-grid .product-card .product-card__title { color: var(--text); }
+html.dark .product-grid .product-card .product-card__price { color: var(--accent); }
+html.dark .product-grid .product-card .product-card__rating-text { color: var(--text-muted); }
+html.dark .product-grid .product-card .product-card__star--full { color: var(--star-full); }
+html.dark .product-grid .product-card .product-card__star--half { color: var(--star-full); opacity: 0.7; }
+html.dark .product-grid .product-card .product-card__star--empty { color: var(--star-empty); }
+
+/* Buttons - override variants in dark */
+.dark .btn--primary { background: var(--accent); color: #fff; }
+.dark .btn--primary:hover:not(:disabled) { background: var(--accent-hover); }
+.dark .btn--secondary { background: #334155; color: var(--text); }
+.dark .btn--secondary:hover:not(:disabled) { background: #475569; }
+.dark .btn--ghost { color: var(--accent); }
+.dark .btn--ghost:hover:not(:disabled) { background: var(--accent-soft); }
+.dark .btn--outline { background: var(--accent-soft); border-color: var(--border); color: var(--accent); }
+.dark .btn--outline:hover:not(:disabled) { background: #1e3a8a; color: #93c5fd; }
+.dark .btn--icon { color: var(--text-muted); }
+.dark .btn--icon:hover:not(:disabled) { background: #334155; color: var(--text); }
+.dark .btn--iconCircle { background: var(--accent); color: #fff; }
+.dark .btn--iconCircle:hover:not(:disabled) { background: var(--accent-hover); }
+.dark .btn--danger { color: #f87171; }
+
+html.dark .product-filter .search__input,
+html.dark .product-filter .category-filter__select,
+html.dark .product-filter .sort-price__select,
+html.dark .product-filter .sort-rating__select {
+  background: var(--input-bg);
+  border-color: var(--border);
+  color: var(--text);
+}
+html.dark .product-filter .search__label,
+html.dark .product-filter .category-filter__label,
+html.dark .product-filter .sort-price__label,
+html.dark .product-filter .sort-rating__label { color: var(--text-muted); }
+
+.dark .cart-drawer { background: var(--card-bg); }
+.dark .cart-drawer__header { border-color: var(--border); }
+.dark .cart-drawer__title { color: var(--text); }
+.dark .cart-drawer__close,
+.dark .cart-drawer .btn--icon { color: var(--text-muted); }
+.dark .cart-drawer__empty { color: var(--text-muted); }
+.dark .cart-drawer__item { background: #334155; }
+.dark .cart-drawer__item-title { color: var(--text); }
+.dark .cart-drawer__item-price { color: var(--accent); }
+.dark .cart-drawer__quantity { border-color: var(--border); background: var(--input-bg); }
+.dark .cart-drawer__footer { border-color: var(--border); }
+.dark .cart-drawer__total { color: var(--text); }
+.dark .cart-overlay { background: rgba(0, 0, 0, 0.6); }
+
+html.dark .product-detail .product-detail__back { color: var(--accent); }
+html.dark .product-detail .product-detail__category { color: var(--text-muted); }
+html.dark .product-detail .product-detail__title { color: var(--text); }
+html.dark .product-detail .product-detail__price { color: var(--accent); }
+html.dark .product-detail .product-detail__rating-text { color: var(--text-muted); }
+html.dark .product-detail .product-detail__description { color: var(--text-muted); }
+html.dark .product-detail .product-detail__image-wrapper { background: #334155; }
+html.dark .product-detail .product-detail__error p { color: var(--text-muted); }
+html.dark .product-detail .product-detail__star--full { color: var(--star-full); }
+html.dark .product-detail .product-detail__star--half { color: var(--star-full); opacity: 0.7; }
+html.dark .product-detail .product-detail__star--empty { color: var(--star-empty); }
+
+html.dark .product-detail .product-detail__skeleton-image,
+html.dark .product-detail .product-detail__skeleton-line {
+  background: linear-gradient(90deg, #334155 25%, #475569 50%, #334155 75%);
+  background-size: 200% 100%;
+}
+
+.dark .not-found__card { background: var(--card-bg); }
+.dark .not-found__title { color: var(--text); }
+.dark .not-found__text { color: var(--text); }
+.dark .not-found__subtext { color: var(--text-muted); }
+
+.dark .status { color: var(--text-muted); }
+.dark .status--error { color: #f87171; }
+
+html.dark .product-grid .card-skeleton {
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+}
+html.dark .product-grid .card-skeleton__image {
+  background: linear-gradient(90deg, #334155 25%, #475569 50%, #334155 75%);
+  background-size: 200% 100%;
+}
+html.dark .product-grid .card-skeleton__line,
+html.dark .product-grid .card-skeleton__line--title,
+html.dark .product-grid .card-skeleton__line--price,
+html.dark .product-grid .card-skeleton__line--rating {
+  background: linear-gradient(90deg, #334155 25%, #475569 50%, #334155 75%);
+  background-size: 200% 100%;
+}
